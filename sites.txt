@@ -1,0 +1,6 @@
+# Name | Address | Text that must appear (optional)
+KHC Website | https://www.kingshousechurch.org/ | King
+Plan Your Visit page | https://www.kingshousechurch.org/plan-your-visit |
+KHC Forms system | https://script.google.com/macros/s/AKfycbzd33dv0d47R_kLXMQJhGxHKV4IQdFOQXTZIcPRl8fTyHwb8GPUiyyJL3IloIzAnapPBA/exec | KHC Forms is running
+KHC LIVE server | https://132.145.152.184/ |
+BridgePoint server | https://129.213.37.109/ |
