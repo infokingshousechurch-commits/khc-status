@@ -1,0 +1,27 @@
+name: KHC status check
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: status
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check KHC systems
+        id: check
+        run: bash check.sh
+        continue-on-error: true
+      - name: Save status when it changed
+        run: |
+          if [ -f .changed ]; then
+            git config user.name "KHC Status"
+            git config user.email "kingshousechurchmeriden@gmail.com"
+            git add STATUS.md && git commit -m "Status changed" && git push
+          fi
+      - name: Alert (fails so GitHub emails the owner)
+        if: steps.check.outcome == 'failure'
+        run: exit 1
